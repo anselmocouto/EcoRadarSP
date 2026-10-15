@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Banco local (é recriado sozinho com os dados da Prefeitura)
+*.db
+
+# Node / Vite
+node_modules/
+dist/
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/
+.env
