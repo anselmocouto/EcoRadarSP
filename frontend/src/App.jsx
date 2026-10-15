@@ -296,6 +296,7 @@ export default function App() {
     const [status, setStatus] = useState('carregando'); // carregando | ok | erro
     const [mostrarSplash, setMostrarSplash] = useState(true);
     const [materiaisAbertos, setMateriaisAbertos] = useState(false);
+    const [demorando, setDemorando] = useState(false); // servidor gratuito "acordando"
     const [busca, setBusca] = useState('');
     const [tipo, setTipo] = useState('todos');
     const [material, setMaterial] = useState(null);
@@ -309,10 +310,13 @@ export default function App() {
 
     const carregar = () => {
         setStatus('carregando');
+        setDemorando(false);
+        const aviso = setTimeout(() => setDemorando(true), 6000);
         fetch('/api/pontos')
             .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
             .then((data) => { setPontos(data); setStatus('ok'); })
-            .catch((err) => { console.error('Erro ao carregar pontos:', err); setStatus('erro'); });
+            .catch((err) => { console.error('Erro ao carregar pontos:', err); setStatus('erro'); })
+            .finally(() => { clearTimeout(aviso); setDemorando(false); });
     };
 
     useEffect(carregar, []);
@@ -507,6 +511,12 @@ export default function App() {
                                         <button onClick={localizar} className="flex items-center gap-1 font-semibold text-sky-700"><LocateFixed size={13} /> Perto de mim</button>
                                     )}
                                 </div>
+                                {status === 'carregando' && demorando && (
+                                    <p className="mb-3 flex items-center gap-2 rounded-2xl bg-sky-50 px-3 py-2.5 text-xs font-medium text-sky-800">
+                                        <RefreshCw size={14} className="shrink-0 animate-spin" />
+                                        Ligando o servidor… na primeira visita do dia pode levar até 1 minuto.
+                                    </p>
+                                )}
                                 {status === 'carregando' && (
                                     <div className="space-y-2.5">
                                         {[0, 1, 2, 3].map((i) => <div key={i} className="h-[88px] animate-pulse rounded-2xl bg-white" />)}
@@ -515,7 +525,7 @@ export default function App() {
                                 {status === 'erro' && (
                                     <div className="rounded-2xl bg-white p-5 text-center text-sm text-slate-500 shadow-sm">
                                         <Info className="mx-auto mb-2 text-rose-400" />
-                                        Não foi possível conectar à API (backend em <code>localhost:8000</code>).
+                                        Não foi possível carregar os pontos de coleta. Verifique sua conexão.
                                         <button onClick={carregar} className="mx-auto mt-3 flex items-center gap-1.5 font-semibold text-sky-700"><RefreshCw size={14} /> Tentar de novo</button>
                                     </div>
                                 )}
@@ -565,6 +575,13 @@ export default function App() {
                     <div className="pointer-events-none absolute inset-x-0 top-0 z-[400] bg-gradient-to-b from-slate-50 from-60% to-transparent p-4 pb-7 lg:hidden">
                         <div className="pointer-events-auto">{renderFiltros(true)}</div>
                     </div>
+
+                    {status === 'carregando' && demorando && (
+                        <div className="absolute inset-x-4 bottom-24 z-[450] mx-auto flex max-w-sm items-center gap-2 rounded-2xl bg-white px-4 py-3 text-xs font-medium text-slate-700 shadow-lg lg:bottom-6">
+                            <RefreshCw size={15} className="shrink-0 animate-spin text-sky-600" />
+                            Ligando o servidor… na primeira visita do dia pode levar até 1 minuto.
+                        </div>
+                    )}
 
                     <button onClick={localizar} aria-label="Minha localização"
                         className={`absolute right-4 z-[400] grid h-12 w-12 place-items-center rounded-2xl bg-white text-sky-600 shadow-lg shadow-slate-900/15 hover:bg-sky-50 ${selecionado ? 'bottom-[300px] lg:bottom-6' : 'bottom-24 lg:bottom-6'}`}>

@@ -1,4 +1,4 @@
-fastapi
-uvicorn[standard]
-sqlalchemy
-requests
+fastapi==0.141.1
+uvicorn[standard]==0.52.3
+sqlalchemy==2.0.52
+requests==2.34.2

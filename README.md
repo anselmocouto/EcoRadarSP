@@ -47,6 +47,15 @@ npm run preview -- --host
 
 Arquivos: `public/manifest.webmanifest`, `public/sw.js`, ícones em `public/icon-*.png` e a animação em `src/Splash.jsx`.
 
+## Publicação (Render + Vercel)
+
+- **Backend → Render:** configurado em `render.yaml`. No Render: New → Blueprint → escolha este repositório. O serviço se chama `ecoradar-sp-api` e fica em `https://ecoradar-sp-api.onrender.com`.
+- **Frontend → Vercel:** no Vercel: Add New → Project → este repositório, com **Root Directory = `frontend`**. O `frontend/vercel.json` repassa `/api/*` para o Render.
+
+Se o Render der outro endereço ao backend, atualize o `destination` em `frontend/vercel.json`.
+
+No plano gratuito, o Render "dorme" depois de 15 minutos sem uso. A primeira abertura pode levar até 1 minuto, e o app mostra um aviso enquanto isso. O banco SQLite é recriado a cada reinício com os dados da Prefeitura (ou com a cópia em `backend/data/`).
+
 ## Fonte de dados
 
 GeoSampa WFS: `https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs`

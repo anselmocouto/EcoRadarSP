@@ -1,0 +1,13 @@
+Para alguém da turma baixar e rodar:
+
+git clone https://github.com/anselmocouto/EcoRadarSP.git
+
+Depois é só seguir o README: pip install -r requirements.txt no backend e npm install no frontend.
+
+Para enviar novas mudanças depois:
+
+git add -A
+git commit -m "descrição da mudança"
+git push
+
+Para os colegas também poderem enviar mudanças, adicione cada um no GitHub em Settings → Collaborators.
